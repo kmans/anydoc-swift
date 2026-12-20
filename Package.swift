@@ -17,8 +17,8 @@ let useLocallyBuiltBridge =
     : .binaryTarget(
       name: "AnyDocSwiftBridge",
       url:
-        "https://github.com/kmans/anydoc-swift/releases/download/binary-0.3.3/AnyDocSwiftBridge.xcframework.zip",
-      checksum: "f6b279e0dba685b6680f650b69400e703fd20a06aa069171bda9a3b15d2938fb"
+        "https://github.com/kmans/anydoc-swift/releases/download/binary-0.3.4/AnyDocSwiftBridge.xcframework.zip",
+      checksum: "8cf42126e7265bea34d54f83efc2a3728c72423f241f3df93e0e4b3dbe3971cc"
     )
   let bridgeLinkerSettings: [LinkerSetting] = []
 #else
