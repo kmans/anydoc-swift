@@ -1,9 +1,9 @@
 {
-  "nativeTag": "binary-0.3.3",
-  "sha256": "f6b279e0dba685b6680f650b69400e703fd20a06aa069171bda9a3b15d2938fb",
+  "nativeTag": "binary-0.3.4",
+  "sha256": "8cf42126e7265bea34d54f83efc2a3728c72423f241f3df93e0e4b3dbe3971cc",
   "bridgeABI": 4,
   "manifestSchema": 2,
-  "nativeInputsSHA256": "51c3f8693a4c18fa93ff0e897077cd228957162798058e821094f648721bf953",
+  "nativeInputsSHA256": "4727795f8e5f7b94a4af8a4dd8a8e6be77168f5ab2ed83076c8d5ed7ce730fea",
   "anydoc": {
     "version": "0.2.4",
     "revision": "42bf1c5ecdde9eb0d96d6bd75a9e6698cf93b14c",
@@ -133,7 +133,7 @@
     "Rust/anydoc/src/shared/text.rs": "0072a43f90adf751ac97d088ddba958decb853345fdbfd72173e6f5896d22ae2",
     "Rust/anydoc/src/shared/uri.rs": "14314478c56c4b3069d0fb55e3718ac03da707c324d35e93a95479038a37b7ee",
     "Rust/anydoc-swift-bridge/Cargo.lock": "34b46c0254ee03ef6cb78bbf81c101192f5972f9e7ea67d4768b778ffffbc9f1",
-    "Rust/anydoc-swift-bridge/Cargo.toml": "c762d09a3411314a3608c1a6faf8322783ccee9fb66c4eac1f056e7af1cf7aa3",
+    "Rust/anydoc-swift-bridge/Cargo.toml": "91d2996274f749630133bceaa03d267d0790748ec5149923ce83e7f12181bae7",
     "Rust/anydoc-swift-bridge/src/engine.rs": "a57aa981e100ffc17691d19333b87a06333ad702072e7b91099a683e3bae29f4",
     "Rust/anydoc-swift-bridge/src/lib.rs": "5f04098afebd5f5a7b7f859461cbed99e873d763bc0b0030d651e73c188ee515",
     "Rust/anydoc-swift-bridge/src/transport.rs": "840bb02cdfc83643da606dc2617f420c34bbed46cb237e579f7a0070d73d5658",
@@ -391,13 +391,13 @@
     "Rust/pdf-inspector/src/vision/render.rs": "ca0c13d0af2660b245f2f15b7721fe8612d969a403bd2f278ae5b1c3d31edcfe",
     "Rust/pdf-inspector/src/vision/routing.rs": "f5dff6366d922bf8311c7b63e676e0ead2a5f4d6b32075a00de4bb3c0c1b2120",
     "Rust/pdf-inspector/src/xref_repair.rs": "2e37ef062b149a1a4ac7aa7740ef16e1713ed05cd5b8895c729e6291279c8639",
-    "Scripts/build-artifact.sh": "a4a10b5bd803736c9911d293befc0e6041ee648a8a4ad8aa39629e5183e24434",
+    "Scripts/build-artifact.sh": "cadfa402eb6e0206375be7370fa41e37beada3c4654beb35b1957702e2d1006e",
     "Scripts/build-ios-bridge.sh": "1017ab49692398a090678d9b3d2a2a3c1b2e217d4923862ec366435fd48c9ac8",
     "THIRD_PARTY_NOTICES.txt": "c256dc751bc7ecbbf2a524d9ae42919ed3dd3966bf194e105acd2689221ffab5",
     "rust-toolchain.toml": "dc6d73ec0f4bb01df9e9f541ddd866d75ac8ffcf52b5c8d02528a0a9683e09b4"
   },
   "nativeInputsAlgorithm": "SHA-256 of sorted compact JSON mapping relative paths to SHA-256 file hashes",
-  "nativeSourceRevision": "78013797d02737f2e101f9e7aa8458416eae5e7f",
+  "nativeSourceRevision": "c838c0ff9ffa3da01807fda3ac346c4af036fba0",
   "pdfInspector": {
     "name": "pdf-inspector",
     "version": "1.24.0",

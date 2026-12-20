@@ -88,6 +88,19 @@ verify_binary() {
   local core_foundation_path="$5"
   local symbol_suffix="$6"
 
+  local slice
+  case "$symbol_suffix" in
+    macos) slice=macos-arm64 ;;
+    ios-device) slice=ios-arm64 ;;
+    ios-simulator) slice=ios-arm64-simulator ;;
+    *) return 1 ;;
+  esac
+  local dwarf="$xcframework/$slice/dSYMs/$framework_name.framework.dSYM/Contents/Resources/DWARF/$framework_name"
+  test -s "$dwarf"
+  xcrun dwarfdump --debug-info --recurse-depth=0 "$dwarf" | grep -F 'DW_LANG_Rust'
+  cmp <(xcrun dwarfdump --uuid "$binary" | awk '{print $2, $3}' | sort) \
+      <(xcrun dwarfdump --uuid "$dwarf" | awk '{print $2, $3}' | sort)
+
   test "$(xcrun lipo -archs "$binary")" = "arm64"
   xcrun otool -hv "$binary" | awk '
     $1 == "MH_MAGIC_64" { found = 1; if ($5 != "DYLIB") invalid = 1 }

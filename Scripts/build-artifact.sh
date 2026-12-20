@@ -94,6 +94,19 @@ link_framework_binary() {
     -o "$output"
 }
 
+create_debug_symbols() {
+  local binary="$1"
+  local symbols="$2"
+  local dwarf="$symbols/Contents/Resources/DWARF/$framework_name"
+  xcrun dsymutil "$binary" -o "$symbols"
+  test -s "$dwarf"
+  # Require actual DWARF compilation units. dsymutil can otherwise create a
+  # UUID-bearing but empty bundle for a binary with no linker debug map.
+  xcrun dwarfdump --debug-info --recurse-depth=0 "$dwarf" | grep -F 'DW_LANG_Rust'
+  cmp <(xcrun dwarfdump --uuid "$binary" | awk '{print $2, $3}' | sort) \
+      <(xcrun dwarfdump --uuid "$dwarf" | awk '{print $2, $3}' | sort)
+}
+
 create_macos_framework() {
   local version_root="$macos_framework/Versions/A"
   mkdir -p "$version_root/Headers" "$version_root/Modules" "$version_root/Resources"
@@ -116,7 +129,8 @@ create_macos_framework() {
   ln -s Versions/Current/Headers "$macos_framework/Headers"
   ln -s Versions/Current/Modules "$macos_framework/Modules"
   ln -s Versions/Current/Resources "$macos_framework/Resources"
-  xcrun strip -x "$version_root/$framework_name"
+  create_debug_symbols "$version_root/$framework_name" "$macos_framework.dSYM"
+  xcrun strip -S -x "$version_root/$framework_name"
   codesign --force --sign - --timestamp=none --identifier "$bundle_identifier" "$macos_framework"
 }
 
@@ -137,6 +151,8 @@ create_ios_framework() {
 
   link_framework_binary "$target" "$sdk" "$clang_target" "$flat_install_name" \
     "$framework/$framework_name"
+  create_debug_symbols "$framework/$framework_name" "$framework.dSYM"
+  xcrun strip -S "$framework/$framework_name"
   codesign --force --sign - --timestamp=none --identifier "$bundle_identifier" "$framework"
 }
 
@@ -160,9 +176,9 @@ create_ios_framework \
   "$root/Native/framework/Info-iOSSimulator.plist"
 
 xcrun xcodebuild -create-xcframework \
-  -framework "$macos_framework" \
-  -framework "$ios_framework" \
-  -framework "$simulator_framework" \
+  -framework "$macos_framework" -debug-symbols "$macos_framework.dSYM" \
+  -framework "$ios_framework" -debug-symbols "$ios_framework.dSYM" \
+  -framework "$simulator_framework" -debug-symbols "$simulator_framework.dSYM" \
   -output "$xcframework"
 
 COPYFILE_DISABLE=1 ditto --norsrc --noextattr --noqtn -c -k --keepParent "$xcframework" "$archive"
